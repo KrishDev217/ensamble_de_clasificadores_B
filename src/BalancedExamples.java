@@ -1,9 +1,3 @@
-/*
- * CC-232 - S06: BalancedExamples (Arbol AVL).
- * Estilo adaptado de practicas CC-232 / Open Data Structures (Pat Morin).
- * Invariante AVL: para todo nodo u, |altura(u.left) - altura(u.right)| <= 1
- * y claves en subarbol izquierdo < u.key < claves en subarbol derecho.
- */
 public class BalancedExamples {
 
     public static class AVLTree {
