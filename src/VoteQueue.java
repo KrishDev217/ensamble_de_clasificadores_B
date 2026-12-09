@@ -51,9 +51,16 @@ public class VoteQueue {
 
     // 2. Cola FIFO circular (con apoyo de extremos tipo Deque)
     public static class ArrayQueue {
-        private Integer[] a = new Integer[4];
+        private Integer[] a;
         private int j;
         private int n;
+
+        public ArrayQueue(int initialCapacity) {
+        if (initialCapacity < 1) {
+            throw new IllegalArgumentException("La capacidad inicial debe ser >= 1");
+        }
+        this.a = new Integer[initialCapacity];
+    }
 
         public int size() {
             return n;
@@ -137,5 +144,37 @@ public class VoteQueue {
             return Arrays.toString(view) + " j=" + j + " capacidad=" + a.length;
         }
     }
-    
+// 3. Operación del contrato S03
+public static int[] processBatch(int[] items, boolean reverseTrace) {
+        if (items == null) {
+            throw new IllegalArgumentException("items no puede ser nulo");
+        }
+
+        ArrayQueue queue = new ArrayQueue(Math.max(1, items.length));
+        for (int item : items) {
+            queue.add(item);
+        }
+
+        int[] ordered = new int[items.length];
+        LinkedStack stack = new LinkedStack();
+
+        for (int i = 0; i < items.length; i++) {
+            int val = queue.remove();
+            ordered[i] = val;
+            if (reverseTrace) {
+                stack.push(val);
+            }
+        }
+
+        if (!reverseTrace) {
+            return ordered;
+        }
+
+        int[] reversed = new int[ordered.length];
+        int idx = 0;
+        while (!stack.isEmpty()) {
+            reversed[idx++] = stack.pop();
+        }
+        return reversed;
+    }
 }
