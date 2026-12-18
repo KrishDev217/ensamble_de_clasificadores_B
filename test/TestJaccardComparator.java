@@ -1,16 +1,17 @@
 /*
  * Prueba unitaria completa para JaccardComparator (contrato 12.5 + ModelAgenda).
  * Compilar y ejecutar desde la raiz del proyecto:
- *   javac -encoding UTF-8 -d out src\ModelAgenda.java src\OddSketch.java src\JaccardComparator.java test\TestJaccardComparator.java
- *   java -cp out TestJaccardComparator
+ *   bash test.sh --case X01   (o a mano:)
+ *   javac -encoding UTF-8 -d build src/ModelAgenda.java src/OddSketch.java src/JaccardComparator.java test/TestJaccardComparator.java
+ *   java -cp build TestJaccardComparator
  */
 import java.util.Arrays;
 
 public class TestJaccardComparator {
 
     private static OddSketch.Config cfg(int nBits) {
-        // Ajusta los parametros intermedios (k/hashes, seed, maxFill) si tu Config usa otro orden
-        return new OddSketch.Config(nBits, 1, 42L, 0.5);
+        // Orden del constructor: Config(k, nBits, seed, maxFill); maxFill debe ser < 0.5
+        return new OddSketch.Config(1, nBits, 42L, 0.45);
     }
 
     private static void assertEquals(Object expected, Object actual, String msg) {
