@@ -139,6 +139,36 @@ public class BalancedExamples {
             inOrderRec(u.right, out, idx);
         }
 
+        // Clave de la raiz (null si el arbol esta vacio); sirve para comprobar rotaciones
+        public Integer rootKey() {
+            return root == null ? null : root.key;
+        }
+
+        // Verificador independiente: recomputa alturas sin usar las almacenadas, comprueba el orden
+        // BST con cotas globales (no solo contra los hijos), |factor| <= 1 y la cardinalidad
+        public boolean verify() {
+            return verifyNodes(root, size);
+        }
+
+        static boolean verifyNodes(Node root, int expectedSize) {
+            long[] r = verifyRec(root, Long.MIN_VALUE, Long.MAX_VALUE);
+            return r != null && r[1] == expectedSize;
+        }
+
+        // Devuelve {altura recomputada, cantidad de nodos} o null si hay una violacion
+        private static long[] verifyRec(Node u, long lo, long hi) {
+            if (u == null) return new long[]{0, 0};
+            if (u.key <= lo || u.key >= hi) return null;
+            long[] l = verifyRec(u.left, lo, u.key);
+            if (l == null) return null;
+            long[] r = verifyRec(u.right, u.key, hi);
+            if (r == null) return null;
+            long h = 1 + Math.max(l[0], r[0]);
+            if (Math.abs(l[0] - r[0]) > 1) return null;
+            if (u.height != h) return null;
+            return new long[]{h, l[1] + r[1] + 1};
+        }
+
         public boolean isBalanced() {
             return checkBalancedRec(root) != -1;
         }
