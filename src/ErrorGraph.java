@@ -4,6 +4,9 @@ import java.util.Deque;
 
 public class ErrorGraph {
 
+    // Umbral de desacuerdo por defecto: hay arista si 1 - Jaccard(errores) >= umbral
+    public static final double DEFAULT_THRESHOLD = 0.5;
+
     public static final byte WHITE = 0;
     public static final byte GRAY = 1;
     public static final byte BLACK = 2;
@@ -24,6 +27,14 @@ public class ErrorGraph {
         private final int[] deg;
 
         public AdjacencyListGraph(String[] modelNames, int[][] errorSetsByModel) {
+            this(modelNames, errorSetsByModel, DEFAULT_THRESHOLD);
+        }
+
+        // Hay arista entre dos modelos si su desacuerdo (1 - Jaccard) es >= threshold, con threshold en (0, 1]
+        public AdjacencyListGraph(String[] modelNames, int[][] errorSetsByModel, double threshold) {
+            if (!(threshold > 0.0 && threshold <= 1.0)) {
+                throw new IllegalArgumentException("threshold debe estar en (0, 1]");
+            }
             if (modelNames == null || errorSetsByModel == null || modelNames.length != errorSetsByModel.length) {
                 throw new IllegalArgumentException("Modelos y conjuntos de error invalidos");
             }
@@ -54,7 +65,7 @@ public class ErrorGraph {
                 for (int v = u + 1; v < n; v++) {
                     double jac = jaccard(sortedErrors[u], sortedErrors[v]);
                     double div = 1.0 - jac;
-                    if (div >= 0.5 || jac <= 0.5) {
+                    if (div >= threshold) {
                         tempMatrix[u][v] = true;
                         tempMatrix[v][u] = true;
                         deg[u]++;

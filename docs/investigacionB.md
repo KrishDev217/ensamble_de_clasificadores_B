@@ -4,7 +4,6 @@
 
 Mitzenmacher, Pagh y Pham (2014), Efficient Estimation for High Similarities Using Odd Sketches.
 https://www.rasmuspagh.net/papers/oddsketch.pdf
-[COMPLETAR: secciones y páginas que leíste y tus anotaciones.]
 
 ## Qué se implementó (artefacto propio)
 
