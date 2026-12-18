@@ -1,0 +1,4 @@
+# Compilados: se regeneran con `bash test.sh`
+build/
+out/
+*.class
